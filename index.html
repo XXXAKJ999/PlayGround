@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101a27" />
+  <title>Mythgrove — Wildbound</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app">
+    <canvas id="world" aria-label="3D world of Mythgrove"></canvas>
+    <div class="world-vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Mythgrove home"><span class="brand-mark">✦</span><span>MYTH<span class="brand-light">GROVE</span></span></a>
+      <div class="location"><span class="location-dot"></span><span id="locationName">LUMEN MEADOW</span><span class="location-divider">/</span><span class="weather">☼ &nbsp;CLEAR SKIES</span></div>
+      <div class="top-right"><div class="day-chip"><span>◷</span> DAY <b id="dayNum">01</b></div><button id="soundBtn" class="icon-btn" aria-label="Toggle sound">♫</button><button id="menuBtn" class="icon-btn" aria-label="Open menu">☰</button></div>
+    </header>
+    <section class="hud-left">
+      <div class="trainer-card glass">
+        <div class="trainer-avatar"><span>✦</span></div><div class="trainer-copy"><span class="eyebrow">PATHFINDER</span><strong>Rook</strong><div class="rank-line"><span>RANK 01</span><i><b id="xpBar"></b></i><small id="xpText">0 / 40 XP</small></div></div><span class="chevron">⌄</span>
+      </div>
+      <div class="party-card glass"><div class="section-label">YOUR COMPANIONS <span id="partyCount">01 / 06</span></div><div id="partyList" class="party-list"></div></div>
+      <div class="resource-chip glass"><span class="orb-icon">◉</span><div><small>GLOW ORBS</small><strong id="orbCount">5</strong></div><span class="resource-plus">+</span></div>
+    </section>
+    <section class="hud-right">
+      <div class="quest-card glass"><div class="quest-head"><span class="quest-icon">✧</span><span class="eyebrow">FIELD JOURNAL</span><button id="questClose" class="tiny-x">×</button></div><h3 id="questTitle">First Footsteps</h3><p id="questDesc">Find a wild spirit in the meadow and add it to your team.</p><div class="quest-progress"><span id="questProgress">0 / 1</span><i><b id="questBar"></b></i></div><div class="quest-reward">✦ &nbsp; 40 XP <span>+ 2 Glow Orbs</span></div></div>
+      <div class="map-card glass"><div class="map-title"><span>MEADOW</span><span class="map-expand">↗</span></div><div class="mini-map"><div class="map-water"></div><div class="map-path"></div><div class="map-tree t1">♠</div><div class="map-tree t2">♠</div><div class="map-tree t3">♠</div><div class="map-player">✦</div><div class="map-pin">●</div></div><div class="map-foot"><span>● YOU ARE HERE</span><span>◈ WILD AREA</span></div></div>
+    </section>
+    <div class="bottom-hint"><span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span><span>TO MOVE</span><span class="hint-sep"></span><span class="keycap">SHIFT</span><span>SPRINT</span></div>
+    <div class="center-toast" id="toast"><span>✦</span><b>Welcome to Mythgrove</b><small>Walk into the tall grass to find a wild spirit</small></div>
+    <div class="mobile-pad" id="mobilePad"><button data-dir="up">▲</button><div><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div></div>
+    <button class="explore-btn" id="exploreBtn"><span>✧</span> SEEK WILD SPIRIT</button>
+    <section class="battle-screen hidden" id="battleScreen">
+      <div class="battle-backdrop"></div><div class="battle-banner"><span class="battle-spark">✦</span><div><small>WILD ENCOUNTER</small><strong id="battleTitle">A wild Spriggle appeared!</strong></div></div>
+      <div class="battle-info enemy-info"><div class="name-line"><strong id="enemyName">Spriggle</strong><span class="level-tag">LV <b id="enemyLevel">2</b></span></div><div class="hp-track"><i id="enemyHpBar"></i></div><small class="hp-text" id="enemyHpText">18 / 18</small></div>
+      <div class="battle-info ally-info"><div class="name-line"><strong id="allyName">Flicker</strong><span class="level-tag">LV <b id="allyLevel">3</b></span></div><div class="hp-track"><i id="allyHpBar"></i></div><small class="hp-text" id="allyHpText">26 / 26</small></div>
+      <div class="battle-message" id="battleMessage">A wild Spriggle is watching you curiously.</div>
+      <div class="battle-controls" id="battleControls"><div class="battle-controls-top"><span>WHAT WILL <b id="battleAllyName">FLICKER</b> DO?</span><span class="turn-mark">YOUR TURN</span></div><div class="battle-actions"><button class="action-btn primary" data-action="attack"><span class="action-icon">✦</span><span><b>VINE WHIP</b><small>Nature · 8–12 DMG</small></span><i>↗</i></button><button class="action-btn" data-action="special"><span class="action-icon aqua">❋</span><span><b>STAR BURST</b><small>Cosmic · 11–16 DMG</small></span><i>↗</i></button><button class="action-btn" data-action="capture"><span class="action-icon gold">◉</span><span><b>THROW ORB</b><small id="captureHint">5 glow orbs</small></span><i>↗</i></button><button class="action-btn" data-action="run"><span class="action-icon muted">↗</span><span><b>RETREAT</b><small>Leave this encounter</small></span><i>↗</i></button></div></div>
+      <div class="battle-result hidden" id="battleResult"><div class="result-medal">✦</div><h2 id="resultTitle">Spirit befriended!</h2><p id="resultText">Spriggle joined your companions.</p><button id="resultContinue" class="continue-btn">CONTINUE <span>→</span></button></div>
+    </section>
+    <div class="menu-modal hidden" id="menuModal"><div class="modal-card glass"><button id="menuClose" class="modal-close">×</button><div class="brand modal-brand"><span class="brand-mark">✦</span><span>MYTH<span class="brand-light">GROVE</span></span></div><h2>Pause your journey?</h2><p>Your adventure saves automatically.</p><div class="menu-stats"><div><small>COMPANIONS</small><b id="menuPartyCount">1</b></div><div><small>SPIRITS MET</small><b id="menuMet">0</b></div><div><small>GLOW ORBS</small><b id="menuOrbs">5</b></div></div><button id="resumeBtn" class="continue-btn">BACK TO THE MEADOW <span>→</span></button><button id="resetBtn" class="reset-btn">Start a new adventure</button></div></div>
+    <div class="level-pop hidden" id="levelPop">✦ LEVEL UP! <span>YOUR COMPANION GREW STRONGER</span></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
